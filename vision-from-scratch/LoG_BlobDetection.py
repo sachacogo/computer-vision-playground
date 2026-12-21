@@ -1,7 +1,8 @@
+from pathlib import Path
 import cv2
 import numpy as np
 
-image = cv2.imread("C:\\Users\\sacha\\OneDrive\\Documents\\Projet\\computer-vision-playground\\vision-from-scratch\\image_eg\\taj.png", cv2.IMREAD_GRAYSCALE)
+image = cv2.imread(str(Path(__file__).parent / "image_eg" / "taj.png"), cv2.IMREAD_GRAYSCALE)
 
 h, w = image.shape
 
@@ -85,7 +86,9 @@ cv2.imshow("LoG1", (S_n).astype(np.uint8))
 # S_n[S_n<55] = 255 
 # S_n[(S_n >= 55) & (S_n <= 200)] = 0
 
+reponse = S_n.copy()
 S_n = NMS(S_n)
+S_n[(reponse <= 200) & (reponse >= 55)] = 0   # keep only strong responses (bright or dark blobs)
 
 
 # S_n_1D[S_n_1D>200] = 255

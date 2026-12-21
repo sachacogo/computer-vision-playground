@@ -1,9 +1,10 @@
+from pathlib import Path
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 
 
-image = cv2.imread("C:\\Users\\sacha\\OneDrive\\Documents\\Projet\\computer-vision-playground\\vision-from-scratch\\image_eg\\lea.png", cv2.IMREAD_GRAYSCALE)
+image = cv2.imread(str(Path(__file__).parent / "image_eg" / "taj.png"), cv2.IMREAD_GRAYSCALE)
 t = 1
 image_b = image.copy()
 def impair(size):
@@ -191,7 +192,7 @@ for k in range(lvl):
                 pad_width=((0,0), (8,8), (8,8)), 
                 mode='reflect')
         
-        patch = mirroir[sgma, x-8:x+8,y-8:y+8]
+        patch = mirroir[sgma, x:x+16, y:y+16]   # +8 of padding: the 16x16 window centred on (x, y)
 
 
         p,m=patch.shape

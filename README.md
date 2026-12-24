@@ -59,3 +59,7 @@ Documenting my experiments and learning in computer vision, in a clear and organ
 - Python  
 - OpenCV  
 - MediaPipe
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).
